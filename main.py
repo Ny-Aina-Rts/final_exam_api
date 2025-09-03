@@ -1,8 +1,32 @@
-from fastapi import FastAPI
-from fastapi.responses import PlainTextResponse, HTMLResponse
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+from typing import List
+
+from starlette.responses import JSONResponse
 
 app = FastAPI()
 
-@app.get("/ping", response_class=PlainTextResponse)
+
+class Characteristic(BaseModel):
+    max_speed: int
+    max_fuel_capacity: int
+
+class Car(BaseModel):
+    identifier: str
+    brand: str
+    model: str
+    characteristics: Characteristic
+
+cars: List[Car] = []
+
+@app.get("/ping")
 def ping():
     return "pong"
+
+@app.post("/cars", status_code=201)
+def create_car(vaika: Car):
+    cars.append(vaika)
+    return vaika
+
+
+
