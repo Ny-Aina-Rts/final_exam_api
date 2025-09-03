@@ -28,5 +28,9 @@ def create_car(vaika: Car):
     cars.append(vaika)
     return vaika
 
+@app.get("/cars", response_model=List[Car])
+def get_cars():
+    return cars
+
 
 
