@@ -32,5 +32,12 @@ def create_car(vaika: Car):
 def get_cars():
     return cars
 
-
+@app.get("/cars/{id}")
+def get_car(id: str):
+    for car in cars:
+        if car.identifier == id:
+            return car
+    else:
+        JSONResponse(status_code=404, content=f"Car with id {id} not found")
+        return None
 
